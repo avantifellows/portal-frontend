@@ -4,6 +4,7 @@ import Error from "@/pages/Error.vue";
 import Signup from "@/pages/Signup.vue";
 import Signin from "@/pages/Signin.vue";
 import InformationForm from "@/pages/InformationForm.vue";
+import PartnerLogin from "@/pages/PartnerLogin.vue";
 
 const allowedQueryParams = [
   "sessionId",
@@ -89,6 +90,12 @@ const routes = [
     component: InformationForm,
   },
   {
+    path: "/partner",
+    name: "PartnerLogin",
+    component: PartnerLogin,
+    props: (route) => ({ code: route.query.code }),
+  },
+  {
     path: "/404-not-found",
     name: "Error",
     props: true,
@@ -113,6 +120,12 @@ const router = createRouter({
 
 /** Check if correct query params exist and map legacy parameters */
 router.beforeEach((to) => {
+  // The partner login page takes only its one-time code.
+  if (to.name === "PartnerLogin") {
+    const onlyCode = Object.keys(to.query).every((param) => param === "code");
+    return onlyCode ? true : { name: "Error" };
+  }
+
   const queryParams = Object.keys(to.query);
   const allAllowedParams = [...allowedQueryParams, ...LEGACY_ALLOWED_PARAMS];
   const validQueryParams = queryParams.every((queryParam) =>

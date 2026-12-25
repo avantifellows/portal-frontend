@@ -9,6 +9,12 @@ export function pickTokens(result) {
     : null;
 }
 
+/** Why a check failed when it isn't about the details typed: "busy", "locked" or null. */
+function failureReason(result) {
+  if (result?.too_many_attempts) return "locked";
+  return result?.server_error ? "busy" : null;
+}
+
 export function buildStudentVerificationParams(
   authTypes,
   userInformation,
@@ -78,6 +84,7 @@ export async function validateUser(
       studentVerificationParams
     );
     user["tokens"] = pickTokens(verificationResult);
+    user["failure"] = failureReason(verificationResult);
 
     const isValid = Boolean(verificationResult && verificationResult.is_valid);
 
@@ -140,6 +147,7 @@ export async function validateUser(
       auth_group: authGroupName,
     });
     user["tokens"] = pickTokens(verificationResult);
+    user["failure"] = failureReason(verificationResult);
 
     const isValid = Boolean(verificationResult && verificationResult.is_valid);
     user["isUserIdValid"] = isValid;
@@ -173,6 +181,7 @@ export async function validateUser(
       auth_group: authGroupName,
     });
     user["tokens"] = pickTokens(verificationResult);
+    user["failure"] = failureReason(verificationResult);
 
     const isValid = Boolean(verificationResult && verificationResult.is_valid);
 
@@ -212,6 +221,7 @@ export async function validateUser(
       auth_group: authGroupName,
     });
     user["tokens"] = pickTokens(verificationResult);
+    user["failure"] = failureReason(verificationResult);
 
     const isValid = Boolean(verificationResult && verificationResult.is_valid);
 

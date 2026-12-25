@@ -24,7 +24,7 @@ export default {
             resolve({ is_valid: false });
           } else {
             console.error("User API returned an error:", error);
-            resolve({ is_valid: false });
+            resolve({ is_valid: false, server_error: true });
           }
         });
     });
@@ -46,7 +46,7 @@ export default {
             resolve({ is_valid: false });
           } else {
             console.error("User API returned an error:", error);
-            resolve({ is_valid: false });
+            resolve({ is_valid: false, server_error: true });
           }
         });
     });
@@ -68,7 +68,7 @@ export default {
             resolve({ is_valid: false });
           } else {
             console.error("User API returned an error:", error);
-            resolve({ is_valid: false });
+            resolve({ is_valid: false, server_error: true });
           }
         });
     });

@@ -276,6 +276,14 @@ export default {
           en: "This code is not registered. Try again",
           hi: "यह कोड पंजीकृत नहीं है। पुनः प्रयास करें",
         },
+        busy: {
+          en: "We could not check your details. Please try again in a minute",
+          hi: "हम आपका विवरण जाँच नहीं पाए। कृपया एक मिनट बाद पुनः प्रयास करें",
+        },
+        locked: {
+          en: "Too many wrong tries. Check your date of birth with your teacher and try again after an hour",
+          hi: "बहुत बार गलत प्रयास हुआ। अपने शिक्षक से जन्मतिथि की पुष्टि करें और एक घंटे बाद पुनः प्रयास करें",
+        },
       },
     };
   },
@@ -853,7 +861,15 @@ export default {
         }
 
         let userId = "";
-        if (this.auth_type.includes("ID") && !isUserValid.isUserIdValid) {
+        if (isUserValid.failure && !TESTING_MODE) {
+          this.invalidLoginMessage =
+            this.invalidLoginMessageTranslations[isUserValid.failure][
+              this.locale
+            ];
+        } else if (
+          this.auth_type.includes("ID") &&
+          !isUserValid.isUserIdValid
+        ) {
           this.invalidLoginMessage =
             this.invalidLoginMessageTranslations["ID"][this.locale];
         } else if (

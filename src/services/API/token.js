@@ -79,7 +79,8 @@ export default {
           resolve(verifyResult);
         })
         .catch((error) => {
-          this.deleteCookies();
+          // Only a rejected token ends the session; a slow or failing server doesn't.
+          if ([401, 422].includes(error.response?.status)) this.deleteCookies();
           resolve(emptyTokenResult());
           console.error("Token API returned an error:", error);
         });
